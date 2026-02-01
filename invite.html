@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Proposal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #ffe6f2; /* soft pink background */
+    }
+
+    h1 {
+      color: #d6336c;
+    }
+
+    /* Yes button */
+    #yesBtn {
+      background-color: #ff69b4; /* highlighted pink */
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 50px; /* rounded corners */
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 15px #ff69b4; /* glow effect */
+      margin: 20px;
+    }
+
+    /* No button (floater) */
+    #noBtn {
+      position: absolute;
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ff99cc;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    /* Message popup */
+    #messageBox {
+      display: none;
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #ff3366;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #ff3366;
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine for a Day?</h1>
+  
+  <button id="yesBtn" onclick="showMessage()">Yes 💕</button>
+  <button id="noBtn" onclick="moveButton()">No 🙈</button>
+
+  <div id="messageBox">We will meet on Valentines Day 💖</div>
+
+  <script>
+    function moveButton() {
+      const btn = document.getElementById("noBtn");
+      const randomTop = Math.floor(Math.random() * 400) + 50;
+      const randomLeft = Math.floor(Math.random() * (window.innerWidth - 100));
+      btn.style.top = randomTop + "px";
+      btn.style.left = randomLeft + "px";
+    }
+
+    function showMessage() {
+      const msg = document.getElementById("messageBox");
+      msg.style.display = "block"; // show message when Yes is clicked
+    }
+  </script>
+</body>
+</html>
